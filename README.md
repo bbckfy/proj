@@ -1,5 +1,12 @@
 # proj
 
+<p align="center">
+  <a href="https://github.com/sfrieds3/proj/actions/workflows/ci.yml"><img src="https://github.com/sfrieds3/proj/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/sfrieds3/proj/releases"><img src="https://img.shields.io/github/v/release/sfrieds3/proj" alt="Latest release"></a>
+  <img src="https://img.shields.io/github/go-mod/go-version/sfrieds3/proj" alt="Go version">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/sfrieds3/proj" alt="License"></a>
+</p>
+
 Group related repos into projects that you and your coding agents can look up.
 
 ## Install
