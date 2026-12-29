@@ -1,0 +1,58 @@
+# proj
+
+Group related repos into projects that you and your coding agents can look up.
+
+## Install
+
+```sh
+go install github.com/sfrieds3/proj/cmd/proj@latest
+```
+
+From a clone, `just link` installs the binary and links the agent skill.
+
+## Use
+
+```sh
+proj add demo                       # add the repo you are in
+proj add demo ~/code/demo-lib -d "shared library"
+proj add demo '~/code/demo-group/*' # quoted: stays a wildcard
+proj which                          # which projects is this repo in?
+proj show demo
+proj list
+proj remove demo demo-lib           # by name or path
+proj remove demo                    # the whole project
+```
+
+`show`, `list` and `which` take `--json`. `which` works from inside any repo in a project, a git worktree of one, or the project folder, and exits 1 when nothing matches.
+
+Shell completion: `proj completion zsh|bash|fish`.
+
+## Project folders
+
+Each project gets a folder in `~/projects` holding symlinks to its repos, plus an `AGENTS.md` listing their real paths, so an agent can be started there. Search the real paths: search tools do not follow the symlinks by default.
+
+`add` and `remove` keep the folders current. Only the marked block of `AGENTS.md` is rewritten, so your notes around it stay, and `proj` only removes links it recorded in `~/projects/.proj-links.json`.
+
+## Files
+
+One file per project, `~/.config/proj/projects/<name>.toml` (`$XDG_CONFIG_HOME` is honored):
+
+```toml
+description = "What this project is"
+
+[[repos]]
+path = "~/code/demo-app"        # absolute or starting with ~
+name = "app"                    # optional; defaults to the folder name
+description = "the web app"     # optional
+
+[[repos]]
+path = "~/code/demo-group/*"    # git checkouts only; hidden folders skipped
+```
+
+Run `proj sync` after editing by hand. `add` and `remove` leave your comments in place.
+
+To keep project folders somewhere else, set `dir = "~/work"` in `~/.config/proj/config.toml`. Changing it does not clean up the old folder.
+
+## Develop
+
+`mise install` installs the pinned Go version. `just check` runs what CI runs, and `just hooks` enables the local commit message check.

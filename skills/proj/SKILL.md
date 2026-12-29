@@ -1,0 +1,14 @@
+---
+name: proj
+description: Look up which project the current repo belongs to and where its related repos live, with the proj CLI. Use when a task may span repos ("the API side", "the other service", "update the client too"), when asked what a project contains, or when asked to add or remove a repo from a project.
+---
+
+# proj: related repos
+
+`proj which --json` lists the projects holding the current directory. Each has a `description` and `repos` with `name`, `path`, `description`, `instructions`, and `current` for the one you are in. It exits 1 with `[]` when the directory is in no project; carry on without one.
+
+- Search and edit a related repo at its `path`, not through the project folder's symlinks.
+- Read its `instructions` file before working in it.
+- `proj list --json` and `proj show NAME --json` cover projects you are not in.
+
+Change projects only when the user asks: `proj add NAME PATH -d "what it is for"`, `proj remove NAME REPO`. `proj remove NAME` with no repo deletes the whole project.
